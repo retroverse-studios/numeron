@@ -79,6 +79,10 @@ No backend, no accounts, no data leaves the browser. Profiles are calculated cli
 
 The complete product spec — engine design, cultural context content, disclaimer system, accessibility requirements, easter eggs — lives in [NUMERON_SPEC.md](NUMERON_SPEC.md).
 
+## How it is made
+
+Michael Borck had the idea for NUMERON and directs the work. Generative AI models were used all through its development, for brainstorming, for trying out versions, and for writing most of the code and text. He reviews and approves what is published.
+
 ## Disclaimer
 
 NUMERON is for entertainment and cultural exploration only. Numerology has no scientific basis and no demonstrated predictive validity. Digit sums are fun. They are not destiny.

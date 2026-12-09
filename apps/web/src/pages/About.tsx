@@ -22,6 +22,10 @@ export function About() {
         <div className="font-terminal text-xs text-[var(--text-secondary)] space-y-2">
           <p>NUMERON v0.1.0 // Retroverse Studios</p>
           <p>Built with TypeScript, React, and intellectual honesty.</p>
+          <p>
+            Michael Borck's idea, made with the help of generative AI models. They wrote most of the
+            code and text under his direction, and he reviews and approves what is published.
+          </p>
         </div>
       </TerminalCard>
     </div>
