@@ -6,6 +6,8 @@ NUMERON is a numerology exploration tool built for curiosity, entertainment, and
 
 **Live app:** [numeron.retroverse.studio](https://numeron.retroverse.studio)
 
+There is a small [NUMERON for the Atari 2600](https://numeron-2600.retroverse.studio) too.
+
 A [Retroverse Studios](https://retroverse.studio) project.
 
 ## What it does
