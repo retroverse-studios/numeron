@@ -83,7 +83,7 @@ The complete product spec — engine design, cultural context content, disclaime
 
 ## How it is made
 
-Michael Borck had the idea for NUMERON and directs the work. Generative AI models were used all through its development, for brainstorming, for trying out versions, and for writing most of the code and text. He reviews and approves what is published.
+Michael Borck had the idea for NUMERON and directs the work. Generative AI models were used all through its development, for brainstorming, for trying out versions, and for writing most of the code and text. He reviews and approves what is published. [The journal](JOURNAL.md) tells how it came about.
 
 ## Disclaimer
 
