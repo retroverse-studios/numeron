@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { useLocation } from 'react-router-dom';
 import { TerminalCard } from '../components/TerminalCard';
 import { NumberDisplay } from '../components/NumberDisplay';
 import { ResonanceScope } from '../components/ResonanceScope';
@@ -8,6 +9,7 @@ import {
   pythagorean,
   reduceNumber,
   microDisclaimers,
+  parseAtariLink,
 } from '@numeron/core';
 import type { NumberResult } from '@numeron/core';
 
@@ -17,8 +19,14 @@ interface PersonInput {
 }
 
 export function Compatibility() {
-  const [person1, setPerson1] = useState<PersonInput>({ name: '', dob: '' });
-  const [person2, setPerson2] = useState<PersonInput>({ name: '', dob: '' });
+  // Two birthdays sent on from the Atari 2600 version, in the part of the link after the #
+  const { hash } = useLocation();
+  const [sent] = useState(() => parseAtariLink(hash));
+  const [person1, setPerson1] = useState<PersonInput>({
+    name: sent?.name ?? '',
+    dob: sent?.dates[0] ?? '',
+  });
+  const [person2, setPerson2] = useState<PersonInput>({ name: '', dob: sent?.dates[1] ?? '' });
   const [result, setResult] = useState<{
     lp1: NumberResult;
     lp2: NumberResult;
@@ -97,6 +105,12 @@ export function Compatibility() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <h1 className="font-terminal text-2xl text-[var(--accent)] text-glow">{'> '}COMPATIBILITY</h1>
+
+      {sent && (
+        <p role="status" className="font-body text-sm text-[var(--text-primary)]">
+          Both birthdays came with you from the Atari. Add the two full birth names.
+        </p>
+      )}
 
       <form onSubmit={handleCompare} className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Person 1 */}

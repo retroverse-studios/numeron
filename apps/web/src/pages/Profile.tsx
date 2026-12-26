@@ -126,11 +126,11 @@ export function Profile() {
 
       {/* Header */}
       <div className="space-y-2">
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-4">
           <h1 className="font-terminal text-2xl text-[var(--accent)] text-glow">
             {'> '}PROFILE: {profileInput.fullBirthName.toUpperCase()}
           </h1>
-          <div className="flex flex-wrap gap-2 shrink-0 justify-end">
+          <div className="flex flex-wrap gap-2 sm:shrink-0 sm:justify-end">
             {saving ? (
               <div className="flex gap-2 items-center">
                 <input

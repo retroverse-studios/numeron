@@ -1,8 +1,8 @@
-import { useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState, type FormEvent } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { TerminalCard } from '../components/TerminalCard';
 import { useStore } from '../store';
-import { sanitizeName, sanitizeDate, sanitizeAddress } from '@numeron/core';
+import { sanitizeName, sanitizeDate, sanitizeAddress, parseAtariLink } from '@numeron/core';
 import { detectEdgeCases } from '../hooks/useEdgeCases';
 import { useSavedProfiles } from '../hooks/useSavedProfiles';
 import { LoadProfileOverlay } from '../components/LoadProfileOverlay';
@@ -23,6 +23,23 @@ export function Dashboard() {
   const [showOptional, setShowOptional] = useState(false);
   const [showLoad, setShowLoad] = useState(false);
   const [error, setError] = useState('');
+  const [fromAtari, setFromAtari] = useState(false);
+  const { hash } = useLocation();
+
+  // A reading sent on from the Atari 2600 version, in the part of the link after the #
+  useEffect(() => {
+    const sent = parseAtariLink(hash);
+    if (!sent) return;
+    if (sent.dates.length === 2) {
+      navigate({ pathname: '/compare', hash }, { replace: true });
+    } else if (sent.name) {
+      generateProfiles({ fullBirthName: sent.name, dateOfBirth: sent.dates[0]! });
+      navigate('/profile', { replace: true });
+    } else {
+      setDob(sent.dates[0]!);
+      setFromAtari(true);
+    }
+  }, [hash, generateProfiles, navigate]);
 
   /** Read the form, validating name and date. Returns null (and sets error) on failure. */
   const readInput = () => {
@@ -98,6 +115,11 @@ export function Dashboard() {
       {/* Profile form */}
       <TerminalCard title="BEGIN READING">
         <form onSubmit={handleSubmit} className="space-y-4">
+          {fromAtari && (
+            <p role="status" className="font-body text-sm text-[var(--text-primary)]">
+              Your birthday came with you from the Atari. Add your full birth name for the rest.
+            </p>
+          )}
           {/* Load a saved chart */}
           {savedProfiles.profiles.length > 0 && (
             <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-4">

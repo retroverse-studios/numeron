@@ -26,6 +26,8 @@ export {
   parseSharePayload,
   encodeSharePayload,
 } from './utils/sanitize.js';
+export { parseAtariLink } from './utils/atari-link.js';
+export type { AtariReading } from './utils/atari-link.js';
 
 // Profile generation
 export { generateProfile, generateAllSystemProfiles } from './profile.js';
