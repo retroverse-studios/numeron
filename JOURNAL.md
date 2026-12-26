@@ -47,3 +47,4 @@ The whole code was gone through, and [`AUDIT.md`](AUDIT.md) lists what was found
 - 2026-12-09: the README and the landing page say how AI was used.
 - 2026-12-22 to 25: a small [NUMERON for the Atari 2600](https://numeron-2600.retroverse.studio/) was made. It has [its own journal](https://numeron-2600.retroverse.studio/journal.html). Michael asked for quiet links between the two sites.
 - 2026-12-26: Michael asked if a reading from the Atari could be handed on to the full app. Now it can. The birthday, a friend's and the name come in the part of the link after the #, which a browser does not send to the site. The buttons at the top of a profile also ran off the side of a phone, and no longer do.
+- 2026-12-27: Michael asked for the privacy to be said clearly. Checking the claim first found that it was not quite true. The Share button put the name and the birthday in the path of the link, which the web host does receive. They go after the # now. Old links still open.

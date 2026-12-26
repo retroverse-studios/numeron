@@ -60,6 +60,7 @@ export function App() {
               </Suspense>
             }
           />
+          <Route path="/share" element={<Share />} />
           <Route path="/share/:encoded" element={<Share />} />
           <Route path="/about" element={<About />} />
           <Route

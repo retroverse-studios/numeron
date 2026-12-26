@@ -97,7 +97,7 @@ export function Profile() {
 
   const handleShare = () => {
     const url = new URL(
-      `${import.meta.env.BASE_URL}share/${encodeSharePayload(profileInput)}`,
+      `${import.meta.env.BASE_URL}share#${encodeSharePayload(profileInput)}`,
       window.location.origin,
     ).toString();
     if (!navigator.clipboard?.writeText) {
@@ -106,7 +106,7 @@ export function Profile() {
     }
     navigator.clipboard
       .writeText(url)
-      .then(() => flashStatus('> SHARE URL COPIED'))
+      .then(() => flashStatus('> LINK COPIED. ANYONE WITH IT CAN SEE THIS PROFILE'))
       .catch(() => flashStatus(`> SHARE URL: ${url}`));
   };
 

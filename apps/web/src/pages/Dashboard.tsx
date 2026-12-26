@@ -115,6 +115,10 @@ export function Dashboard() {
       {/* Profile form */}
       <TerminalCard title="BEGIN READING">
         <form onSubmit={handleSubmit} className="space-y-4">
+          <p className="font-body text-xs text-[var(--text-secondary)]">
+            Private, unless you share it. What you type stays in this browser, and no server gets
+            it.
+          </p>
           {fromAtari && (
             <p role="status" className="font-body text-sm text-[var(--text-primary)]">
               Your birthday came with you from the Atari. Add your full birth name for the rest.

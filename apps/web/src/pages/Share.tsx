@@ -1,10 +1,13 @@
 import { useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useLocation, useParams, Link, useNavigate } from 'react-router-dom';
 import { parseSharePayload } from '@numeron/core';
 import { useStore } from '../store';
 
 export function Share() {
-  const { encoded } = useParams<{ encoded: string }>();
+  // After a #, which a browser does not send to the site. Links made before 2026-12-27 have it in the path.
+  const { encoded: old } = useParams<{ encoded: string }>();
+  const { hash } = useLocation();
+  const encoded = hash.slice(1) || old;
   const navigate = useNavigate();
   const { generateProfiles, profileInput } = useStore();
 
