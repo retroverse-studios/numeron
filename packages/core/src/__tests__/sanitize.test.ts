@@ -135,6 +135,24 @@ describe('share payload round-trip', () => {
     }
   });
 
+  it('cannot be read at a glance, and is another link each time', () => {
+    const input = { fullBirthName: 'Ada Lovelace', dateOfBirth: '1815-12-10' };
+    const made = Array.from({ length: 20 }, () => encodeSharePayload(input));
+    for (const link of made) {
+      expect(atob(link.slice(1).replace(/-/g, '+').replace(/_/g, '/'))).not.toMatch(/Ada|1815/);
+      expect(parseSharePayload(link)).toMatchObject(input);
+    }
+    expect(new Set(made).size).toBeGreaterThan(15);
+  });
+
+  it('still parses links made before they were scrambled', () => {
+    const old = 'eyJmdWxsQmlydGhOYW1lIjoiQWRhIExvdmVsYWNlIiwiZGF0ZU9mQmlydGgiOiIxODE1LTEyLTEwIn0';
+    expect(parseSharePayload(old)).toMatchObject({
+      fullBirthName: 'Ada Lovelace',
+      dateOfBirth: '1815-12-10',
+    });
+  });
+
   it('still parses legacy plain-base64 links', () => {
     const legacy = btoa(
       JSON.stringify({ fullBirthName: 'Ada Lovelace', dateOfBirth: '1815-12-10' }),

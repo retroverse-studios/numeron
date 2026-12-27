@@ -9,9 +9,8 @@ import {
   pythagorean,
   reduceNumber,
   microDisclaimers,
-  parseAtariLink,
 } from '@numeron/core';
-import type { NumberResult } from '@numeron/core';
+import type { AtariReading, NumberResult } from '@numeron/core';
 
 interface PersonInput {
   name: string;
@@ -19,9 +18,9 @@ interface PersonInput {
 }
 
 export function Compatibility() {
-  // Two birthdays sent on from the Atari 2600 version, in the part of the link after the #
-  const { hash } = useLocation();
-  const [sent] = useState(() => parseAtariLink(hash));
+  // Two birthdays sent on from the Atari 2600 version, which the Dashboard took out of the link
+  const { state } = useLocation();
+  const [sent] = useState(() => state as AtariReading | null);
   const [person1, setPerson1] = useState<PersonInput>({
     name: sent?.name ?? '',
     dob: sent?.dates[0] ?? '',

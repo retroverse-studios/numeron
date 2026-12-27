@@ -26,18 +26,19 @@ export function Dashboard() {
   const [fromAtari, setFromAtari] = useState(false);
   const { hash } = useLocation();
 
-  // A reading sent on from the Atari 2600 version, in the part of the link after the #
+  // A reading sent on from the Atari 2600 version, scrambled, in the part of the link after the #
   useEffect(() => {
     const sent = parseAtariLink(hash);
     if (!sent) return;
     if (sent.dates.length === 2) {
-      navigate({ pathname: '/compare', hash }, { replace: true });
+      navigate('/compare', { replace: true, state: sent });
     } else if (sent.name) {
       generateProfiles({ fullBirthName: sent.name, dateOfBirth: sent.dates[0]! });
       navigate('/profile', { replace: true });
     } else {
       setDob(sent.dates[0]!);
       setFromAtari(true);
+      navigate('/', { replace: true }); // and out of the address bar
     }
   }, [hash, generateProfiles, navigate]);
 

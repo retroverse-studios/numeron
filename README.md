@@ -75,7 +75,7 @@ Desktop builds and releases are automated via GitHub Actions (`.github/workflows
 
 ## Privacy
 
-A profile is private unless you share it. There is no server behind the app and there are no accounts. The app works everything out in your browser. The Share button makes a link with the profile after the #, a part that browsers do not send to a site, and whoever has the link can see the profile. A reading from the Atari 2600 version arrives in the same way. The AI reading is the one exception: it is off until you give your own key, and then it sends the profile to the company that runs the model. The desktop app persists your profile locally, and the PDF is generated on your machine.
+A profile is private unless you share it. There is no server behind the app and there are no accounts. The app works everything out in your browser. The Share button makes a link with the profile after the #, a part that browsers do not send to a site. It is scrambled, so that nobody reads it at a glance. That is not a lock: whoever has the link can open the profile. A reading from the Atari 2600 version arrives in the same way. The AI reading is the one exception: it is off until you give your own key, and then it sends the profile to the company that runs the model. The desktop app persists your profile locally, and the PDF is generated on your machine.
 
 ## Full specification
 

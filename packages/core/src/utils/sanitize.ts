@@ -8,6 +8,7 @@
  */
 
 import type { ProfileInput } from '../types.js';
+import { scramble, unscramble } from './scramble.js';
 
 const HTML_TAG_RE = /<[^>]*>/g;
 
@@ -58,20 +59,28 @@ export function sanitizeText(input: string): string {
  * payload survives names with accents/CJK/emoji and can never contain `/`
  * or `+` (a raw base64 payload in a URL path segment breaks routing for
  * some inputs and `btoa` throws on non-Latin-1 characters).
+ *
+ * It is scrambled, so that the link cannot be read at a glance, and starts with
+ * an x. Links made before 2026-12-27 are not, and start with an e.
  */
 export function encodeSharePayload(input: ProfileInput): string {
-  const bytes = new TextEncoder().encode(JSON.stringify(input));
+  const bytes = scramble(new TextEncoder().encode(JSON.stringify(input)), 256);
   let binary = '';
   for (const b of bytes) binary += String.fromCharCode(b);
-  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return 'x' + btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
 /** Decode base64url (or legacy base64) UTF-8 bytes to a string. */
 function decodeShareString(encoded: string): string {
-  const b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+  const scrambled = encoded.startsWith('x');
+  const b64 = encoded
+    .slice(scrambled ? 1 : 0)
+    .replace(/-/g, '+')
+    .replace(/_/g, '/');
   const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
   const binary = atob(padded);
-  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  let bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  if (scrambled) bytes = Uint8Array.from(unscramble(bytes, 256));
   try {
     return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   } catch {
