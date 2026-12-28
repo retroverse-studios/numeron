@@ -26,6 +26,13 @@ export default tseslint.config(
     },
   },
   {
+    // The check of the book's sums runs in Node
+    files: ['book/**/*.mjs'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
+  {
     rules: {
       '@typescript-eslint/no-unused-vars': [
         'error',

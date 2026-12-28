@@ -52,12 +52,18 @@ body {
 }
 
 @keyframes rain-fall {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .digit-rain { display: none; }
+  .digit-rain {
+    display: none;
+  }
 }
 
 /* Container */
@@ -232,9 +238,17 @@ body {
   border: 1px solid var(--border);
   background:
     radial-gradient(circle at 50% 40%, rgba(255, 176, 0, 0.06), transparent 70%),
-    repeating-linear-gradient(to bottom, transparent 0, transparent 2px, rgba(0, 0, 0, 0.25) 3px, transparent 4px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgba(0, 0, 0, 0.25) 3px,
+      transparent 4px
+    ),
     var(--bg2);
-  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(255, 176, 0, 0.08);
+  box-shadow:
+    inset 0 0 60px rgba(0, 0, 0, 0.7),
+    0 0 40px rgba(255, 176, 0, 0.08);
   padding: 26px;
   overflow: hidden;
 }
@@ -255,7 +269,9 @@ body {
 }
 
 @keyframes blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 
 /* Features */
@@ -283,13 +299,15 @@ body {
 }
 
 .feature-card::before {
-  top: 0; left: 0;
+  top: 0;
+  left: 0;
   border-top: 1px solid;
   border-left: 1px solid;
 }
 
 .feature-card::after {
-  bottom: 0; right: 0;
+  bottom: 0;
+  right: 0;
   border-bottom: 1px solid;
   border-right: 1px solid;
 }
@@ -305,6 +323,50 @@ body {
   font-size: 0.8rem;
   color: var(--dim);
   line-height: 1.5;
+}
+
+/* The beginner's book */
+.book {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  margin: 20px 0 60px;
+}
+
+.book img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0 40px rgba(255, 176, 0, 0.12);
+}
+
+.book h2 {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+
+.book p {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.book .btn-primary {
+  color: var(--bg);
+}
+
+.book .book-note {
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+
+@media (max-width: 760px) {
+  .book {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
 }
 
 /* Honest section */

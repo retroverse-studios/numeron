@@ -47,3 +47,5 @@ pnpm-debug.log*
 # Tauri
 apps/tauri/src-tauri/target/
 apps/tauri/src-tauri/gen/schemas/
+
+__pycache__/

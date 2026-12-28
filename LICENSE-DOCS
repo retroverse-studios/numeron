@@ -1,0 +1,21 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0)
+
+Copyright (c) 2026 Michael Borck
+
+This license applies to THE BEGINNER'S BOOK in this project:
+
+  - its words, in book/numbers.txt and book/pages.py
+  - its pictures and pages, in landing/public/numeron-book.pdf and
+    landing/public/book.webp
+
+You may share and adapt the book if you give credit, link to the license and
+say what you changed. You may not use it commercially. If you adapt it, share
+the result under the same license.
+
+This is a summary, not a substitute for the license. The full text is at:
+
+  https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Everything else in this repository, including the programs in book/, is
+licensed under the MIT License: see the LICENSE file.

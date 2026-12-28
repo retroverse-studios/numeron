@@ -6,6 +6,8 @@ NUMERON is a numerology exploration tool built for curiosity, entertainment, and
 
 **Live app:** [numeron.retroverse.studio](https://numeron.retroverse.studio)
 
+**Beginner's book:** [Adding people up](https://numeron.retroverse.studio/numeron-book.pdf), 92 pages, free (PDF, 6 MB)
+
 There is a small [NUMERON for the Atari 2600](https://numeron-2600.retroverse.studio) too.
 
 A [Retroverse Studios](https://retroverse.studio) project.
@@ -39,7 +41,8 @@ numeron/
 ├── apps/
 │   ├── web/        # React + Vite web app (Tailwind, Zustand, React Router)
 │   └── tauri/      # Tauri desktop app (signed auto-updater via GitHub Releases)
-└── landing/        # Static landing page (digit-rain hero, download links)
+├── landing/        # Static landing page (digit-rain hero, download links)
+└── book/           # The beginner's book: its words, and the program that lays it out
 ```
 
 ## Development
@@ -71,6 +74,8 @@ pnpm typecheck   # TypeScript, strict mode
 pnpm format      # Prettier
 ```
 
+The book is made with `python3 book/make.py`, which writes `landing/public/numeron-book.pdf`. The top of that file lists what it needs. `node book/check.mjs` compares the book's sums with the app's.
+
 Desktop builds and releases are automated via GitHub Actions (`.github/workflows/release-tauri.yml`) — push a version tag and Tauri publishes Windows/macOS/Linux artefacts to GitHub Releases, which the app's signed auto-updater consumes.
 
 ## Privacy
@@ -81,9 +86,9 @@ A profile is private unless you share it. There is no server behind the app and 
 
 The complete product spec — engine design, cultural context content, disclaimer system, accessibility requirements, easter eggs — lives in [NUMERON_SPEC.md](NUMERON_SPEC.md).
 
-## How it is made
+## Who made this, and how
 
-Michael Borck had the idea for NUMERON and directs the work. Generative AI models were used all through its development, for brainstorming, for trying out versions, and for writing most of the code and text. He reviews and approves what is published. [The journal](JOURNAL.md) tells how it came about.
+Michael Borck had the idea for NUMERON and directs the work. Generative AI models were used all through its development, for brainstorming, for trying out versions, and for writing most of the code and text. He reviews and approves what is published. [`AI-USE.md`](AI-USE.md) has the full account, and [the journal](JOURNAL.md) tells how it came about.
 
 ## Disclaimer
 
@@ -91,4 +96,4 @@ NUMERON is for entertainment and cultural exploration only. Numerology has no sc
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT: see [LICENSE](LICENSE). The words and pictures of the beginner's book are under CC BY-NC-SA 4.0: see [LICENSE-DOCS](LICENSE-DOCS).
