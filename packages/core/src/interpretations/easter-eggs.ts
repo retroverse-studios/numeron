@@ -36,8 +36,7 @@ export const easterEggs: EasterEgg[] = [
     id: 'master-33',
     trigger: 'lifePath === 33',
     message: '> MASTER TEACHER',
-    submessage:
-      '// fewer than 1% of profiles reach 33. this may mean nothing. it probably means nothing.',
+    submessage: '// 33 is hard to reach. this may mean nothing. it probably means nothing.',
     animation: 'glow',
   },
   {

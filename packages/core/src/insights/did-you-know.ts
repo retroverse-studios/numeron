@@ -88,7 +88,7 @@ export const didYouKnowFacts: Record<number, string[]> = {
     'Catch-22 (Joseph Heller, 1961) gave English a word for an impossible paradox. 2+2 = 4. Nothing paradoxical about the arithmetic.',
   ],
   33: [
-    'Fewer than 1% of life path calculations produce 33. This is arithmetic, not rarity by design.',
+    'Added up the way NUMERON does it, one part at a time, no birthday can ever come to 33. Add all its digits in one go and about one in 19 does. This is arithmetic, not rarity by design.',
     '33 is the largest positive integer that cannot be expressed as a sum of different triangular numbers.',
     'The 33rd prime number is 137 — the fine structure constant again.',
     "Jesus was traditionally said to have been crucified at age 33. The number appears in Freemasonry (33 degrees) and Dante's Divine Comedy (33 cantos per section).",

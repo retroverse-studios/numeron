@@ -127,15 +127,9 @@ export function generateSessionStats(
   }
 
   if (hasLifePathMaster) {
-    if (lpValue === 33) {
-      summaryLines.push(
-        'Life Path 33 appears in fewer than 1% of calculations. This is arithmetic, not destiny.',
-      );
-    } else {
-      summaryLines.push(
-        `Life Path ${lpValue} is a master number — a Western numerology convention, not present in all traditions.`,
-      );
-    }
+    summaryLines.push(
+      `Life Path ${lpValue} is a master number — a Western numerology convention, not present in all traditions.`,
+    );
   }
 
   return {

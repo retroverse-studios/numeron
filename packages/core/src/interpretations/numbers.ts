@@ -196,7 +196,7 @@ export const interpretations: Record<number, Interpretation> = {
     positive:
       'Master teacher. You carry the energy of compassion raised to its highest expression — the ability to heal, teach, and uplift through pure presence. In traditions that recognise master numbers, 33 is the rarest and most spiritually charged: the teacher who teaches by being, not by telling.',
     neutral:
-      'The third and rarest master number. Thirty-three is 3+3 = 6, the nurturer, but operating at its highest octave. Archetypally, it is the World — the final card of the Major Arcana, the completion of all cycles. It represents selfless service, spiritual mastery, and the integration of all that has come before. Fewer than 1% of life path calculations produce 33.',
+      'The third and rarest master number. Thirty-three is 3+3 = 6, the nurturer, but operating at its highest octave. Archetypally, it is the World — the final card of the Major Arcana, the completion of all cycles. It represents selfless service, spiritual mastery, and the integration of all that has come before. No birthday comes to 33 the way it is added up here, one part at a time. A name can.',
     shadow:
       "Saviour complex dressed as service. Self-destruction dressed as sacrifice. The shadow of 33 is the master teacher who takes on everyone else's pain — the healer who forgets they are also human, the guide who loses themselves in the needs of others. The weight of this number, in traditions that use it, is immense; the temptation is to collapse back into 6 and care only for the immediate circle.",
     keywords: [

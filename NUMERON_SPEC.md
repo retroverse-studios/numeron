@@ -648,7 +648,7 @@ Fits the Retroverse Studios identity. All implemented as silent checks in the en
 | Address = "42" | Life path interpretation replaced with: `> THE ANSWER TO LIFE, THE UNIVERSE, AND EVERYTHING // but we still need the question` |
 | DOB = 09/09/1999 | Every number reduces to 9. App displays: `> WARNING: MAXIMUM NINES DETECTED // the universe is watching` with a slow pulse on all numbers |
 | Name = all same letter (e.g. "AAAA") | `> NULL PROFILE DETECTED // you are the void. the void is you. // numerologically speaking, this is fine` |
-| Life path = 33 | Rare enough to warrant a special glow animation and a note: `> MASTER TEACHER // fewer than 1% of profiles reach 33. this may mean nothing. it probably means nothing.` |
+| Life path = 33 | A special glow animation and a note: `> MASTER TEACHER // 33 is hard to reach. this may mean nothing. it probably means nothing.` No birthday reaches it by the app's own sums, so it does not show |
 | Konami code on landing page | Switches to **CHAOS MODE**: all interpretations replaced with deliberately absurd alternatives ("You have the energy of a mid-size filing cabinet. This is a compliment."). Toggle stays until page reload. |
 | Name input = "NUMERON" | `> ANALYSING SELF... // please hold` followed by a self-referential reading of the app's own name |
 | Enter a date in the future | `> TEMPORAL ANOMALY DETECTED // we can calculate your numbers, but we recommend existing first` |
