@@ -15,10 +15,11 @@ export function EasterEggDisplay({ eggs }: EasterEggDisplayProps) {
           className={`
             border border-[var(--accent)] p-4 font-terminal text-sm
             ${egg.animation === 'pulse' ? 'master-glow' : ''}
-            ${egg.animation === 'glow' ? 'text-glow' : ''}
           `}
         >
-          <div className="text-[var(--accent)]">{egg.message}</div>
+          <div className={`text-[var(--accent)] ${egg.animation === 'glow' ? 'text-glow' : ''}`}>
+            {egg.message}
+          </div>
           {egg.submessage && (
             <div className="text-[var(--text-secondary)] text-xs mt-1">{egg.submessage}</div>
           )}

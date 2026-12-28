@@ -78,6 +78,7 @@ export {
   PDF_COVER_NOTICE,
   aboutSections,
   easterEggs,
+  nameReaches33,
   chaosInterpretations,
   culturalContexts,
   NARRATORS,

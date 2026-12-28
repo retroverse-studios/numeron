@@ -4,6 +4,8 @@
  * All respect prefers-reduced-motion (animations skipped, text still shows).
  */
 
+import type { NumerologyProfile } from '../types.js';
+
 export interface EasterEgg {
   id: string;
   trigger: string;
@@ -34,7 +36,7 @@ export const easterEggs: EasterEgg[] = [
   },
   {
     id: 'master-33',
-    trigger: 'lifePath === 33',
+    trigger: 'a number from the name === 33',
     message: '> MASTER TEACHER',
     submessage: '// 33 is hard to reach. this may mean nothing. it probably means nothing.',
     animation: 'glow',
@@ -59,6 +61,16 @@ export const easterEggs: EasterEgg[] = [
     submessage: '// we can calculate your numbers, but we recommend existing first',
   },
 ];
+
+/**
+ * Does one of the numbers made from the name come to 33?
+ * The Life Path is left out: no birthday reaches 33 by our sums.
+ */
+export function nameReaches33(
+  profile: Pick<NumerologyProfile, 'expression' | 'soulUrge' | 'personality'>,
+): boolean {
+  return [profile.expression, profile.soulUrge, profile.personality].some((n) => n?.value === 33);
+}
 
 /**
  * Chaos mode replacement interpretations (Konami code).

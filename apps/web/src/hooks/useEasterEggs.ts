@@ -1,5 +1,5 @@
 import type { ProfileInput, NumerologyProfile } from '@numeron/core';
-import { easterEggs } from '@numeron/core';
+import { easterEggs, nameReaches33 } from '@numeron/core';
 import type { EasterEgg } from '@numeron/core';
 
 export interface ActiveEasterEgg extends EasterEgg {
@@ -35,8 +35,8 @@ export function detectEasterEggs(
     if (egg) active.push({ ...egg, active: true });
   }
 
-  // Life path = 33
-  if (profile?.lifePath.value === 33) {
+  // Expression, Soul Urge or Personality = 33, in the system on screen
+  if (profile && nameReaches33(profile)) {
     const egg = findEgg('master-33');
     if (egg) active.push({ ...egg, active: true });
   }

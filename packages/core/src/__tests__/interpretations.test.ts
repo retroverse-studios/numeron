@@ -7,7 +7,8 @@ import {
   PDF_COVER_NOTICE,
 } from '../interpretations/disclaimers.js';
 import { aboutSections } from '../interpretations/about.js';
-import { easterEggs, chaosInterpretations } from '../interpretations/easter-eggs.js';
+import { easterEggs, chaosInterpretations, nameReaches33 } from '../interpretations/easter-eggs.js';
+import { generateProfile } from '../profile.js';
 import { culturalContexts } from '../interpretations/cultural-contexts.js';
 
 describe('interpretations completeness', () => {
@@ -138,6 +139,21 @@ describe('easter eggs', () => {
       const found = easterEggs.some((e) => e.id === id);
       expect(found, `Missing easter egg: ${id}`).toBe(true);
     }
+  });
+
+  it('finds a 33 in a name, in whichever number it falls', () => {
+    const profile = (fullBirthName: string) =>
+      generateProfile({ fullBirthName, dateOfBirth: '1980-05-17' }, 'pythagorean');
+    const byExpression = profile('John Lee');
+    expect(byExpression.expression.value).toBe(33);
+    expect(nameReaches33(byExpression)).toBe(true);
+    const byPersonality = profile('James Harris');
+    expect(byPersonality.personality?.value).toBe(33);
+    expect(nameReaches33(byPersonality)).toBe(true);
+    const bySoulUrge = profile('James Lee Moore');
+    expect(bySoulUrge.soulUrge?.value).toBe(33);
+    expect(nameReaches33(bySoulUrge)).toBe(true);
+    expect(nameReaches33(profile('Nell Archer'))).toBe(false);
   });
 
   it('chaos mode has interpretations for all numbers', () => {
