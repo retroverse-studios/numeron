@@ -73,7 +73,7 @@ export type { ConstantEntry, CompanyProfile, CountryProfile } from './explorers/
 export {
   interpretations,
   microDisclaimers,
-  DISCLAIMER_BANNER,
+  FOR_FUN,
   PDF_FOOTER_DISCLAIMER,
   PDF_COVER_NOTICE,
   aboutSections,

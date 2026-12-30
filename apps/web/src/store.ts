@@ -19,10 +19,6 @@ interface NumeronState {
   readableFont: boolean;
   setReadableFont: (v: boolean) => void;
 
-  // Disclaimer
-  disclaimerAcknowledged: boolean;
-  acknowledgeDisclaimer: () => void;
-
   // Chaos mode (Konami code)
   chaosMode: boolean;
   activateChaosMode: () => void;
@@ -96,12 +92,6 @@ export const useStore = create<NumeronState>((set) => ({
 
   chaosMode: false,
   activateChaosMode: () => set({ chaosMode: true }),
-
-  disclaimerAcknowledged: localStorage.getItem('numeron-disclaimer') === 'true',
-  acknowledgeDisclaimer: () => {
-    localStorage.setItem('numeron-disclaimer', 'true');
-    set({ disclaimerAcknowledged: true });
-  },
 
   profileInput: null,
   profiles: null,

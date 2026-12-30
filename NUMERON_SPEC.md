@@ -894,24 +894,13 @@ Write interpretations that are:
 
 ## 11. Disclaimer System
 
-Disclaimers exist at four levels. Each is calibrated to its context — the persistent banner is brief and in-character, the About page is thorough, the PDF footer is legal-style plain language, the micro-disclaimers are specific and sometimes funny.
+Disclaimers exist at four levels. Each is calibrated to its context — the line on the first page is brief, the About page is thorough, the PDF footer is legal-style plain language, the micro-disclaimers are specific and sometimes funny.
 
-### 11.1 Persistent First-Visit Banner
+### 11.1 Always in View
 
-Shown once on first load (web) or first launch (Electron). Stored in `localStorage` / `electron-store` as `disclaimerAcknowledged: true`. Rendered as a terminal prompt in the PHOSPHOR style:
+One line on the first page, above the form, and again in the footer of every page: "It is for fun. There is no scientific evidence that numerology works, and nothing here predicts anything."
 
-```
-┌─────────────────────────────────────────────────────┐
-│  > NUMERON v1.2 // INITIALISING                     │
-│  > ENTERTAINMENT PURPOSES ONLY                      │
-│  > No scientific basis. Not life advice.            │
-│  > Digit sums are fun. They are not destiny.        │
-│                                                     │
-│  > Do you understand?  [ ACKNOWLEDGED ]             │
-└─────────────────────────────────────────────────────┘
-```
-
-Dismissing with `[ACKNOWLEDGED]` closes the banner. A small `?` icon in the footer re-opens it at any time, linking to the About page.
+Until 2026-12-30 this was a box that had to be closed before the first use, ending in "Do you understand?" and `[ACKNOWLEDGED]`. It came up once in each browser. Michael found it harsh. A line that is always there says the same to everybody, and nobody has to press anything.
 
 ### 11.2 PDF Report Disclaimer (Every Page Footer)
 
@@ -1228,7 +1217,7 @@ Consider a shared portfolio theme: **"Instruments of Meaning"** — Retroverse S
 - Profile form with full input validation and edge case messages
 - Three-lens toggle live
 - System comparison view (five systems)
-- Persistent disclaimer banner (first-visit, `[ACKNOWLEDGED]`)
+- The line that says it is for fun, always in view
 - All per-feature micro-disclaimers in place
 
 ### Phase 4 — Constants & Patterns Explorer (2–3 days)

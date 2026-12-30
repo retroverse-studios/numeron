@@ -2,7 +2,13 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { TerminalCard } from '../components/TerminalCard';
 import { useStore } from '../store';
-import { sanitizeName, sanitizeDate, sanitizeAddress, parseAtariLink } from '@numeron/core';
+import {
+  sanitizeName,
+  sanitizeDate,
+  sanitizeAddress,
+  parseAtariLink,
+  FOR_FUN,
+} from '@numeron/core';
 import { detectEdgeCases } from '../hooks/useEdgeCases';
 import { useSavedProfiles } from '../hooks/useSavedProfiles';
 import { LoadProfileOverlay } from '../components/LoadProfileOverlay';
@@ -102,6 +108,7 @@ export function Dashboard() {
         <p className="font-body text-xs text-[var(--text-secondary)] opacity-60">
           Five traditions. Three lenses. Zero predictions.
         </p>
+        <p className="font-body text-sm text-[var(--text-primary)]">{FOR_FUN}</p>
       </div>
 
       {showLoad && (

@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { interpretations } from '../interpretations/numbers.js';
 import {
+  FOR_FUN,
   microDisclaimers,
-  DISCLAIMER_BANNER,
   PDF_FOOTER_DISCLAIMER,
   PDF_COVER_NOTICE,
 } from '../interpretations/disclaimers.js';
@@ -66,10 +66,10 @@ describe('interpretations completeness', () => {
 });
 
 describe('disclaimers completeness', () => {
-  it('banner has all required fields', () => {
-    expect(DISCLAIMER_BANNER.title).toBeTruthy();
-    expect(DISCLAIMER_BANNER.lines.length).toBeGreaterThan(0);
-    expect(DISCLAIMER_BANNER.buttonText).toBe('ACKNOWLEDGED');
+  it('says that it is for fun, and predicts nothing', () => {
+    expect(FOR_FUN).toContain('for fun');
+    expect(FOR_FUN).toContain('no scientific evidence');
+    expect(FOR_FUN).toContain('predicts');
   });
 
   it('PDF footer disclaimer exists and mentions key points', () => {

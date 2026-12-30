@@ -2,7 +2,7 @@ export { interpretations } from './numbers.js';
 export * from './voices/index.js';
 export {
   microDisclaimers,
-  DISCLAIMER_BANNER,
+  FOR_FUN,
   PDF_FOOTER_DISCLAIMER,
   PDF_COVER_NOTICE,
 } from './disclaimers.js';

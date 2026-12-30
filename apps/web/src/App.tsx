@@ -1,7 +1,6 @@
 import { useCallback, lazy, Suspense } from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
 import { Nav } from './components/Nav';
-import { DisclaimerBanner } from './components/DisclaimerBanner';
 import { useKonamiCode } from './hooks/useKonamiCode';
 import { useStore } from './store';
 import { Dashboard } from './pages/Dashboard';
@@ -34,7 +33,6 @@ export function App() {
 
   return (
     <div className="scanlines min-h-screen flex flex-col">
-      <DisclaimerBanner />
       {chaosMode && (
         <div className="bg-[var(--accent)] text-[var(--bg-primary)] font-terminal text-xs text-center py-2 tracking-widest">
           {'> '}CHAOS MODE ACTIVATED // all interpretations are now extremely accurate
@@ -83,7 +81,8 @@ export function App() {
       </main>
       <footer className="border-t border-[var(--border)] py-4 px-4 text-center">
         <span className="font-terminal text-xs text-[var(--text-secondary)]">
-          NUMERON // Retroverse Studios // Entertainment only
+          NUMERON // Retroverse Studios // For fun. There is no scientific evidence that numerology
+          works, and nothing here predicts anything.
         </span>
       </footer>
     </div>

@@ -3,17 +3,9 @@
  * Centralised here so UI components can import by key.
  */
 
-/** First-visit persistent banner */
-export const DISCLAIMER_BANNER = {
-  title: '> NUMERON v1.2 // INITIALISING',
-  lines: [
-    '> ENTERTAINMENT PURPOSES ONLY',
-    '> No scientific basis. Not life advice.',
-    '> Digit sums are fun. They are not destiny.',
-  ],
-  prompt: '> Do you understand?',
-  buttonText: 'ACKNOWLEDGED',
-} as const;
+/** Always in view: on the first page, above the form. Nobody has to press anything to agree. */
+export const FOR_FUN =
+  'It is for fun. There is no scientific evidence that numerology works, and nothing here predicts anything.';
 
 /** PDF report — every page footer (8pt) */
 export const PDF_FOOTER_DISCLAIMER =

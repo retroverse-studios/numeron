@@ -385,8 +385,8 @@ body {
 }
 
 .honest p {
-  font-size: 0.85rem;
-  color: var(--dim);
+  font-size: 1rem;
+  color: var(--bright);
   line-height: 1.7;
   margin-bottom: 12px;
   max-width: 72ch;
